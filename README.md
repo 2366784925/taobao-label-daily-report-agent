@@ -4,6 +4,8 @@
 
 本文档同时是项目的说明与复盘，重点写清楚每一步「为什么这么做」，方便面试或交接时讲明白。
 
+**在线 Demo**：https://2366784925.github.io/taobao-label-daily-report-agent/ —— 不需要后端和模型 key，打开就能改日期、调阈值，看指标与日报怎么变。
+
 ## 要解决的问题
 
 小电商店铺的日报通常是人工从后台抄数、再凭经验写几句结论，问题是：
@@ -88,6 +90,25 @@ AI运营小结：
 明日动作：……
 ```
 
+说明：上面这些数字是脚本实跑结果；小结三段是按工作流 system prompt 的结构撰写的**示例文本**，不是模型实跑输出，真实小结需要在 Dify 里运行工作流生成。
+
+## 在线交互 Demo
+
+Demo 是把上面这条链路在浏览器里复现了一遍，用来回答一个很实际的问题：**当阈值改了，结论会怎么变？**
+
+- **选日期**：30 天柱状图，柱高是当日净 GMV；凡是在当前阈值下触发提醒的日子标红，点柱子切换。
+- **调阈值**：ROI 下限、库存安全线、订单环比比例三条滑块，改完指标卡、异常提醒、日报正文实时重算，柱状图的历史颜色也跟着变，能直接看出「阈值收紧后，历史上多少天会被判异常」。
+- **日报输出**：字段顺序与工作流模板节点一致，可一键复制。
+- **口径自检**：页面加载时把 30 天 × 600 组阈值（共 18,000 次）全部重算，与 `tools/build_demo.py` 生成的 Python 参照值逐条比对，页面上直接显示比对结果；取整方式两端都用 `floor(x·10ⁿ+0.5)/10ⁿ`，所以是逐位相同而不是「差不多」。
+
+构建方式：改 `demo/template.html`（页面与逻辑），再跑
+
+```bash
+python tools/build_demo.py
+```
+
+脚本会用同一套口径生成数据、把数据内联进单文件页面，写出 `docs/index.html`。GitHub Pages 直接以 `docs/` 为站点目录。
+
 ## 怎么用
 
 **在 Dify 里导入**：新建工作流应用 → 导入 DSL → 选择 `workflow/app.yaml`。导入后会提示安装依赖插件 `langgenius/volcengine_maas`（用于调用豆包模型），按提示安装并把模型凭证配到自己工作空间即可。定时触发器是平台能力，导入后按需确认时区为 Asia/Shanghai、时间为 9:00。
@@ -108,6 +129,10 @@ python src/metrics_calc.py
 ├── src/metrics_calc.py       # 指标与异常判定脚本，与代码节点同口径
 ├── workflow/app.yaml         # Dify 工作流 DSL（可直接导入）
 ├── workflow/manifest.yaml    # Dify 应用包清单
+├── demo/template.html        # 交互式 Demo 的页面模板（含全部前端逻辑）
+├── tools/build_demo.py       # 生成 Demo 数据并打包成 docs/index.html
+├── docs/index.html           # 构建产物，GitHub Pages 站点入口
+├── docs/img/workflow-canvas.png # Dify 画布截图
 ├── examples/sample_report.md # 实际运行输出样例
 └── .gitignore
 ```
