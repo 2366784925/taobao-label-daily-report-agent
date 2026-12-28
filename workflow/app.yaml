@@ -1,0 +1,298 @@
+app:
+  description: ''
+  icon: 🤖
+  icon_background: '#FFEAD5'
+  icon_type: emoji
+  mode: workflow
+  name: 淘宝热敏标签纸销售日报（AI 电商自动化作业）
+  use_icon_as_answer_icon: false
+dependencies:
+- current_identifier: null
+  type: marketplace
+  value:
+    marketplace_plugin_unique_identifier: langgenius/volcengine_maas:0.0.59@479292e3c1812820e9e2ad617ca7ed4f578e380cbf7c03d03f37b0e54668a705
+    version: null
+kind: app
+site:
+  chat_color_theme: null
+  chat_color_theme_inverted: false
+  copyright: null
+  custom_disclaimer: ''
+  default_language: zh-Hans
+  description: null
+  icon: 🤖
+  icon_background: '#FFEAD5'
+  icon_type: emoji
+  input_placeholder: null
+  privacy_policy: null
+  show_workflow_steps: true
+  title: 淘宝热敏标签纸销售日报（AI 电商自动化作业）
+  use_icon_as_answer_icon: false
+version: 0.7.0
+workflow:
+  conversation_variables: []
+  environment_variables: []
+  features:
+    file_upload: {}
+    retriever_resource:
+      enabled: true
+    sensitive_word_avoidance:
+      enabled: false
+    text_to_speech:
+      enabled: false
+      language: ''
+      voice: ''
+  graph:
+    edges:
+    - data:
+        isInIteration: false
+        isInLoop: false
+        iteration_id: null
+        loop_id: null
+        sourceType: trigger-schedule
+        targetType: code
+      id: 1798423585398-source-1798423906804-target
+      source: '1798423585398'
+      sourceHandle: source
+      target: '1798423906804'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        iteration_id: null
+        loop_id: null
+        sourceType: code
+        targetType: llm
+      id: 1798423906804-source-1798424102569-target
+      source: '1798423906804'
+      sourceHandle: source
+      target: '1798424102569'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        iteration_id: null
+        loop_id: null
+        sourceType: llm
+        targetType: template-transform
+      id: 1798424102569-source-1798424487100-target
+      source: '1798424102569'
+      sourceHandle: source
+      target: '1798424487100'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        iteration_id: null
+        loop_id: null
+        sourceType: template-transform
+        targetType: end
+      id: 1798424487100-source-1798424573808-target
+      source: '1798424487100'
+      sourceHandle: source
+      target: '1798424573808'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    nodes:
+    - data:
+        config:
+          frequency: daily
+          mode: visual
+          timezone: UTC
+          visual_config:
+            monthly_days:
+            - 1
+            on_minute: 0
+            time: 12:00 AM
+            weekdays:
+            - sun
+        frequency: daily
+        mode: visual
+        selected: true
+        timezone: Asia/Shanghai
+        title: 定时触发器
+        type: trigger-schedule
+        visual_config:
+          monthly_days:
+          - 1
+          on_minute: 0
+          time: 9:00 AM
+          weekdays:
+          - sun
+      height: 129
+      id: '1798423585398'
+      position:
+        x: -4.443404639724065
+        y: 320.3042247850295
+      positionAbsolute:
+        x: -4.443404639724065
+        y: 320.3042247850295
+      selected: true
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        code: "import random\nfrom datetime import datetime, timedelta\n\ndef main():\n\
+          \    random.seed(42)\n    rows = 30\n    start_date = datetime(2026, 11,\
+          \ 1)\n    data = []\n    for i in range(rows):\n        d = start_date +\
+          \ timedelta(days=i)\n        visitor = random.randint(200, 800)\n      \
+          \  cart_add = random.randint(30, 150)\n        pay_order = random.randint(10,\
+          \ 60)\n        gmv = random.randint(800, 4000)\n        refund_amount =\
+          \ random.randint(0, 600)\n        ad_cost = random.randint(50, 400)\n  \
+          \      stock = random.randint(100, 800)\n        if refund_amount < gmv:\n\
+          \            data.append({\n                \"date\": d.strftime(\"%Y-%m-%d\"\
+          ),\n                \"visitor\": visitor,\n                \"pay_order\"\
+          : pay_order,\n                \"gmv\": gmv,\n                \"refund_amount\"\
+          : refund_amount,\n                \"ad_cost\": ad_cost,\n              \
+          \  \"stock\": stock\n            })\n\n    today = data[-1]\n    yesterday\
+          \ = data[-2]\n    net_gmv = today[\"gmv\"] - today[\"refund_amount\"]\n\
+          \    conversion_rate = today[\"pay_order\"] / today[\"visitor\"]\n    ad_roi\
+          \ = net_gmv / today[\"ad_cost\"]\n\n    alerts = []\n    if ad_roi < 2:\n\
+          \        alerts.append(\"广告ROI偏低，建议核查投放\")\n    if today[\"stock\"] < 150:\n\
+          \        alerts.append(\"库存低于安全线，需要备货\")\n    if today[\"pay_order\"] <\
+          \ yesterday[\"pay_order\"] * 0.8:\n        alerts.append(\"订单量环比下滑超20%\"\
+          )\n\n    metrics = {\n        \"date\": today[\"date\"],\n        \"visitor\"\
+          : today[\"visitor\"],\n        \"pay_order\": today[\"pay_order\"],\n  \
+          \      \"net_gmv\": round(net_gmv, 2),\n        \"conversion_rate\": round(conversion_rate,\
+          \ 4),\n        \"ad_cost\": round(today[\"ad_cost\"], 2),\n        \"ad_roi\"\
+          : round(ad_roi, 2),\n        \"stock\": today[\"stock\"],\n        \"yesterday_pay_order\"\
+          : yesterday[\"pay_order\"],\n        \"alerts\": alerts\n    }\n    return\
+          \ {\"metrics\": metrics}\n"
+        code_language: python3
+        outputs:
+          metrics:
+            children: null
+            type: object
+        selected: false
+        title: 代码执行
+        type: code
+        variables: []
+      height: 51
+      id: '1798423906804'
+      position:
+        x: 295.259198650282
+        y: 320.3042247850295
+      positionAbsolute:
+        x: 295.259198650282
+        y: 320.3042247850295
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        context:
+          enabled: true
+          variable_selector:
+          - '1798423906804'
+          - metrics
+        default_value:
+        - key: text
+          type: string
+          value: 今日概况 访客、订单、营收指标已采集完成。 异常归因 模型生成小结失败，以原始指标为准。 明日动作 请人工核对广告投放与库存情况。
+        error_strategy: default-value
+        model:
+          completion_params:
+            temperature: 0.2
+          mode: chat
+          name: 'Doubao-Seed-2.2-turbo '
+          provider: langgenius/volcengine_maas/volcengine_maas
+        model_selector: null
+        prompt_template:
+        - id: c889b6d8-fa8c-4dec-8e58-0911f415c905
+          role: system
+          text: 你是淘宝店铺电商运营助理，写销售日报小结。约束：只能使用传入的指标，不自行计算；输出固定三段：今日概况、异常归因、明日动作；每段不超过两句话，客观平实，不要感叹号。
+        - id: 1bcc9484-ee65-4429-8dcd-c34216633917
+          role: user
+          text: '指标数据：{{metrics}}
+
+            '
+        selected: false
+        structured_output_enabled: false
+        title: LLM
+        type: llm
+        vision:
+          enabled: false
+      height: 123
+      id: '1798424102569'
+      position:
+        x: 599.5565953602759
+        y: 320.3042247850295
+      positionAbsolute:
+        x: 599.5565953602759
+        y: 320.3042247850295
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        selected: false
+        template: "==== 热敏标签纸销售日报 ====\r\n日期：{{metrics.date}}\r\n访客：{{metrics.visitor}}\r\
+          \n支付订单：{{metrics.pay_order}}\r\n净GMV：{{metrics.net_gmv}}\r\n转化率：{{metrics.conversion_rate}}\r\
+          \n广告花费：{{metrics.ad_cost}}\r\n广告ROI：{{metrics.ad_roi}}\r\n库存：{{metrics.stock}}\r\
+          \n\r\n异常提醒：{{ metrics.alerts | join('；') }}\r\n\r\nAI运营小结：\r\n{{text}}\r\
+          \n"
+        title: 模板转换
+        type: template-transform
+        variables:
+        - value_selector:
+          - '1798423906804'
+          - metrics
+          value_type: array[object]
+          variable: metrics
+        - value_selector:
+          - '1798424102569'
+          - text
+          value_type: string
+          variable: text
+      height: 51
+      id: '1798424487100'
+      position:
+        x: 901.5565953602759
+        y: 320.3042247850295
+      positionAbsolute:
+        x: 901.5565953602759
+        y: 320.3042247850295
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        outputs:
+        - value_selector:
+          - '1798424487100'
+          - output
+          value_type: string
+          variable: report
+        selected: false
+        title: 输出
+        type: end
+      height: 88
+      id: '1798424573808'
+      position:
+        x: 1203.5565953602759
+        y: 320.3042247850295
+      positionAbsolute:
+        x: 1203.5565953602759
+        y: 320.3042247850295
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    viewport:
+      x: 177.7183055672906
+      y: 83.7812497071225
+      zoom: 0.4352752816480619
+  rag_pipeline_variables: []
